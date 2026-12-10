@@ -1,0 +1,16 @@
+name: youtube_webview_player_example
+description: "Demo for youtube_webview_player."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  youtube_webview_player:
+    path: ../
+
+flutter:
+  uses-material-design: true

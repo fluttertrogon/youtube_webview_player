@@ -1,0 +1,16 @@
+# Build / tool output
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Packages don't commit their lock file
+pubspec.lock
+example/pubspec.lock
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
