@@ -1,9 +1,8 @@
 name: youtube_webview_player
 description: "YouTube player for Flutter on webview_flutter: URL or id input, inline and seamless fullscreen, loading thumbnail, resume position and playback callbacks."
 version: 0.1.0
-# TODO: add once the git repo is pushed:
-# repository: https://github.com/<org>/youtube_webview_player
-# issue_tracker: https://github.com/<org>/youtube_webview_player/issues
+repository: https://github.com/fluttertrogon/youtube_webview_player
+issue_tracker: https://github.com/fluttertrogon/youtube_webview_player/issues
 
 topics:
   - youtube
