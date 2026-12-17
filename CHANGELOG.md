@@ -3,6 +3,15 @@
 All notable changes to this package are listed here.
 The project follows [Semantic Versioning](https://semver.org/).
 
+## 0.1.1
+
+### Fixed
+
+- **Fullscreen zoom:** the video no longer appears zoomed in when the player goes fullscreen.
+  - Page zoom is turned off (`enableZoom(false)`), and the page's viewport is locked to scale 1.
+  - The video is sized to the full screen with `object-fit: contain`, and a resize event is sent after the layout changes so YouTube re-measures the player.
+- **Progress callbacks not firing:** when YouTube creates the `<video>` element late, its events were never attached, so `onProgress` and `onPause` could stay silent. The player now looks for the element every 500 ms and attaches its listeners once.
+
 ## 0.1.0
 
 First public release. The player started as the in-app YouTube player of the

@@ -18,6 +18,7 @@ YoutubeWebviewPlayer(video: 'https://youtu.be/aqz-KE-bpKQ', isInline: true)
 - **Callbacks**: play, progress, pause, ended, completed (once), and dispose. Use them to report progress to your backend or track watch time.
 - **Controller**: `play()`, `pause()`, `seekTo()`, plus live `position`, `duration` and `isPlaying`.
 - **Simplified player UI**: hides the share and "Watch on YouTube" menu items, the title bar, end-screen suggestions and the pause overlay. Settings and captions stay available.
+- **No zoom in fullscreen**: page zoom is locked, so the video always fills the screen at the right size.
 - **Error 153 recovery**: reloads automatically when YouTube reports a player configuration error.
 - **Privacy-enhanced mode**: loads from `youtube-nocookie.com`.
 
@@ -31,7 +32,7 @@ YoutubeWebviewPlayer(video: 'https://youtu.be/aqz-KE-bpKQ', isInline: true)
 
 ```yaml
 dependencies:
-  youtube_webview_player: ^0.1.0
+  youtube_webview_player: ^0.1.1
 ```
 
 ```dart
