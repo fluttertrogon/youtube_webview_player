@@ -89,8 +89,14 @@ const String kPlayerJs = """
           }
         }
 
-        var video = document.querySelector('video');
-        if (video) {
+        // YouTube often creates the video element
+        // after the page has finished loading, and may replace it, so keep
+        // looking and attach the listeners to each element once.
+        function bindVideo() {
+          var video = document.querySelector('video');
+          if (!video || video.ytBound) return;
+          video.ytBound = true;
+
           video.addEventListener('timeupdate', function() {
             if (window.flutter_inappwebview && window.flutter_inappwebview.callHandler) {
               window.flutter_inappwebview.callHandler('onPositionChanged', { position: video.currentTime, duration: video.duration });
@@ -113,9 +119,18 @@ const String kPlayerJs = """
               window.flutter_inappwebview.callHandler('onPlayed');
             }
             // Run hideElements less frequently to avoid interfering with settings/CC buttons
-            setInterval(hideElements, 1000);
+            if (!window.ytHideTimer) window.ytHideTimer = setInterval(hideElements, 1000);
           });
+
+          // It may already be playing by the time it is found.
+          if (!video.paused) {
+            window.flutter_inappwebview.callHandler('onPlayed');
+            if (!window.ytHideTimer) window.ytHideTimer = setInterval(hideElements, 1000);
+          }
         }
+
+        bindVideo();
+        setInterval(bindVideo, 500);
 
         // Initial hide, but ensure settings and CC buttons remain visible
         hideElements();

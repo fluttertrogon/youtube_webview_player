@@ -228,6 +228,8 @@ class _YoutubeWebviewPlayerState extends State<YoutubeWebviewPlayer> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       // Black instead of the default white flash while the page loads.
       ..setBackgroundColor(Colors.black)
+      // No page zoom (see also _lockScaleJs).
+      ..enableZoom(false)
       ..addJavaScriptChannel(
         kBridgeChannelName,
         onMessageReceived: _onBridgeMessage,
@@ -264,8 +266,36 @@ class _YoutubeWebviewPlayerState extends State<YoutubeWebviewPlayer> {
     );
   }
 
+  /// The same webview grows and shrinks between
+  /// inline and fullscreen. Keep the page at scale 1, keep the whole picture
+  /// inside the view, and have YouTube measure again after each resize.
+  static const String _lockScaleJs = """
+    (function() {
+      var meta = document.querySelector('meta[name=viewport]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'viewport';
+        document.head.appendChild(meta);
+      }
+      meta.content = 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no';
+
+      var style = document.createElement('style');
+      style.textContent = '.html5-main-video { position: fixed !important; margin: 0 !important; transform: none !important; width: 100vw !important; height: 100vh !important; left: 0 !important; top: 0 !important; object-fit: contain !important; }';
+      document.head.appendChild(style);
+
+      var size = window.innerWidth + 'x' + window.innerHeight;
+      setInterval(function() {
+        var now = window.innerWidth + 'x' + window.innerHeight;
+        if (now === size) return;
+        size = now;
+        setTimeout(function() { window.dispatchEvent(new Event('resize')); }, 300);
+      }, 250);
+    })();
+  """;
+
   Future<void> _injectHideUI() async {
     try {
+      await _webViewController.runJavaScript(_lockScaleJs);
       await _webViewController.runJavaScript(kBridgeShimJs);
       await _webViewController.runJavaScript(kPlayerJs);
     } catch (_) {}
